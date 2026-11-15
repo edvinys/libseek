@@ -2,14 +2,16 @@ import type Author from "../data/Author.ts";
 
 interface AuthorDto
 {
-    name : string;
-    surname : string;
-    birthdate : string | null;
+    name: string;
+    surname: string;
+    birthdate: string | null;
 }
 
 export default class mappers
 {
-    private constructor(){}
+    private constructor()
+    {
+    }
 
 
     /**
@@ -17,16 +19,20 @@ export default class mappers
      * @param typeScriptDate The TypeScript date to convert.
      */
 
-    static dateFromTypeScriptToCSharp(typeScriptDate : Date | null) : string | null
+    static dateFromTypeScriptToCSharp(typeScriptDate: Date | null): string | null
     {
         if (typeScriptDate == null)
             return null;
+
+        // Could be that response.json() returned a string but got correctly recognized as Date.
+        if (!(typeScriptDate instanceof Date))
+            typeScriptDate = new Date(typeScriptDate);
 
         // PROBLEM: TypeScript Date looks like this: 2024-2-5
         //          C# DateOnly looks like this: 2024-02-05
 
         const monthIsOneDigit: boolean = typeScriptDate.getMonth() + 1 < 10;
-        const dayIsOneDigit : boolean = typeScriptDate.getDay() < 10;
+        const dayIsOneDigit: boolean = typeScriptDate.getDate() < 10;
 
         if (monthIsOneDigit && dayIsOneDigit)
         {
@@ -34,17 +40,15 @@ export default class mappers
                 (typeScriptDate.getMonth() + 1) + "-" + "0" +
                 typeScriptDate.getDate();
         }
-
         else if (monthIsOneDigit)
         {
             return typeScriptDate.getFullYear() + "-" + "0" +
                 (typeScriptDate.getMonth() + 1) + "-" +
                 typeScriptDate.getDate();
         }
-
         else if (dayIsOneDigit)
         {
-            return typeScriptDate.getFullYear() + "-"  +
+            return typeScriptDate.getFullYear() + "-" +
                 (typeScriptDate.getMonth() + 1) + "-" + "0" +
                 typeScriptDate.getDate();
         }
@@ -60,12 +64,12 @@ export default class mappers
      * @param author The author to convert in to a Data transfer object.
      */
 
-    static toAuthorDto(author : Author) : AuthorDto
+    static toAuthorDto(author: Author): AuthorDto
     {
-        return{
+        return {
             name: author.name,
-            surname : author.surname,
-            birthdate : mappers.dateFromTypeScriptToCSharp(author.birthdate)
+            surname: author.surname,
+            birthdate: mappers.dateFromTypeScriptToCSharp(author.birthdate)
         }
     }
 }
