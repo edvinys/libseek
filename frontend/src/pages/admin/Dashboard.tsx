@@ -2,7 +2,7 @@ import PencilCard from "../../components/PencilCard.tsx";
 import AppTable from "../../components/AppTable.tsx";
 import {type JSX, useEffect, useState} from "react";
 import type Book from "../../data/Book.ts";
-import ApiCaller from "../../API/ApiCaller.ts";
+import Caller, {type Result} from "../../API/Caller.ts";
 import BookTable from "../../components/admin/BookTable.tsx";
 
 export default function Dashboard()
@@ -11,15 +11,14 @@ export default function Dashboard()
 
     useEffect(() =>
     {
-        async function getBooks(): Promise<void>
+        Caller.getBooks().then((result: Result<Book[]>) =>
         {
-            const books : Book[] = await ApiCaller.getBooks();
-            setBooks(books);
-        }
-        void getBooks();
+            if (result.ok)
+                setBooks(result.fetchResult);
+        })
     }, [])
 
-    return(
+    return (
         <>
             <h4 className="mb-4">Dashboard</h4>
             <PencilCard/>

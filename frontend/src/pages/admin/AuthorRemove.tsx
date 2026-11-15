@@ -1,14 +1,10 @@
 import InfoAlert from "../../components/InfoAlert.tsx";
-import ApiCaller, {type Result} from "../../API/ApiCaller.ts";
+import Caller, {type Result} from "../../API/Caller.ts";
 import type Author from "../../data/Author.ts";
 import {useEffect, useState} from "react";
 import useNotification from "../../hooks/useNotification.ts";
 import type {Variant} from "react-bootstrap/cjs/types";
-import useBookRemoval from "../../hooks/useBookRemoval.ts";
-import type Book from "../../data/Book.ts";
 import SearchBarButton from "../../components/SearchBarButton.tsx";
-import BookTable from "../../components/admin/BookTable.tsx";
-import Form from "react-bootstrap/esm/Form";
 import AuthorTable from "../../components/admin/AuthorTable.tsx";
 
 export default function AuthorRemove()
@@ -22,14 +18,14 @@ export default function AuthorRemove()
     const [hideTable, setHideTable] = useState(true);
 
     // rerender when a book gets removed
-    useEffect(() : void =>
+    useEffect((): void =>
     {
 
-    },[authors])
+    }, [authors])
 
-    async function onClick(author : Author) : Promise<void>
+    async function onClick(author: Author): Promise<void>
     {
-        const result : Result<Author> = await ApiCaller.removeAuthor(author);
+        const result: Result = await Caller.removeAuthor(author);
 
         if (result.ok)
         {
@@ -45,9 +41,9 @@ export default function AuthorRemove()
     }
 
 
-    async function onSearch(authorNameOrSurname : string) : Promise<void>
+    async function onSearch(authorNameOrSurname: string): Promise<void>
     {
-        const result : Result<Author>  = await ApiCaller.getAuthorsByNameOrSurname(authorNameOrSurname);
+        const result: Result<Author> = await Caller.getAuthorsByNameOrSurname(authorNameOrSurname);
 
         if (!result.ok)
         {

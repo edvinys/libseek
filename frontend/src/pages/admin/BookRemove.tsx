@@ -2,7 +2,7 @@ import AppTable from "../../components/AppTable.tsx";
 import SearchBarButton from "../../components/SearchBarButton.tsx";
 import {type JSX, useEffect, useState} from "react";
 import type Book from "../../data/Book.ts";
-import ApiCaller, {type Result} from "../../API/ApiCaller.ts";
+import Caller, {type Result} from "../../API/Caller.ts";
 import InfoAlert from "../../components/InfoAlert.tsx";
 import Form from 'react-bootstrap/Form'
 import useBookRemoval from "../../hooks/useBookRemoval.ts";
@@ -10,39 +10,42 @@ import BookTable from "../../components/admin/BookTable.tsx";
 
 export default function BookRemove()
 {
-    const {books, setBooks, notificationVisible, showNotification,
+    const {
+        books, setBooks, notificationVisible, showNotification,
         notificationVariant, removeAuthor, setRemoveAuthor,
-        setNotificationVariant, notificationText, removeBook} = useBookRemoval()
+        setNotificationVariant, notificationText, removeBook
+    } = useBookRemoval()
 
     const [hideTable, setHideTable] = useState(true);
 
     // rerender when a book gets removed
-    useEffect(() : void =>
+    useEffect((): void =>
     {
 
-    },[books])
+    }, [books])
 
-    const onClick = async (book : Book) : Promise<void> =>
-        {
-            await removeBook(book);
-        }
-
-
-    async function handleSearch(title : string) : Promise<void>
+    const onClick = async (book: Book): Promise<void> =>
     {
-        const getBook : Book[] | null = await ApiCaller.getBooksByTitle(title);
+        await removeBook(book);
+    }
 
-        if (getBook == null)
+
+    async function handleSearch(title: string): Promise<void>
+    {
+        const result: Result<Book[]> = await Caller.getBooksByTitle(title);
+
+        if (result.ok)
         {
-            setHideTable(true);
-            showNotification("Not found", 1500);
+            setHideTable(false);
+            setBooks(result.fetchResult);
         }
         else
         {
-            setBooks(getBook);
-            setHideTable(false);
+            setHideTable(true);
+            showNotification("Not found. " + result.error, 1500);
         }
     }
+
     return (
         <>
             <h4 className="mb-4">Remove book</h4>
