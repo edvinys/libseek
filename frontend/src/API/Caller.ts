@@ -15,34 +15,37 @@ export default class ApiCaller
     private constructor() {}
 
     //==================AUTHENTICATION=========================//
-    static async authenticate() : Promise<Response>
+    static async authenticate() : Promise<Result>
     {
-        const response : Response = await fetch(
-            this.urlForApi + "api/auth",
+        try
+        {
+            const response : Response = await fetch(
+                this.urlForApi + "api/auth",
+                {
+                    method: "GET",
+                    credentials: "include",
+                }
+            );
+
+            if (response.status == 202)
             {
-                method: "GET",
-                credentials: "include",
+                return {ok: true}
             }
-        );
-
-        if (response.status == 202)
-        {
-            console.log("User is authenticated.")
+            else if (response.status == 401)
+            {
+                return {ok: false, error: "Unauthorized"};
+            }
         }
-        else if (response.status == 401)
+        catch(e)
         {
-            console.log("User is unauthenticated.");
-        }
-        else
-        {
-            console.log("Server error: unable to connect/unknown error");
+            console.log("Error trying to authenticate user.");
         }
 
-        return response;
+        return {ok: false, error: "It is likely that the server is offline."};
     }
 
     //==================USER=========================//
-    static async getEmailNameSurname() : Promise<User | null>
+    static async getEmailNameSurname() : Promise<Result<User | null>>
     {
         const response: Response = await fetch(
             this.urlForApi + "api/user",
@@ -53,15 +56,15 @@ export default class ApiCaller
         )
         if (response.status == 200)
         {
-            return await response.json();
+            return {ok: true, fetchResult: await response.json()};
         }
         if (response.status == 401)
         {
-            console.log("User isn't logged in when fetching getEmailNameSurname");
+            return {ok: false, error: "User isn't logged in when fetching getEmailNameSurname"};
         }
         if (response.status == 404)
         {
-            console.log("User wasn't found in database when fetching getEmailNameSurname");
+            return {ok: false, error: "User wasn't found in database when fetching getEmailNameSurname"};
         }
         return null;
     }
