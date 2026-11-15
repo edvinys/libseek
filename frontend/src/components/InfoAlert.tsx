@@ -3,8 +3,8 @@ import type {Variant} from "react-bootstrap/cjs/types";
 
 type InfoAlertProps = {
     text: string;
-    visible : boolean;
-    variant? : Variant;
+    visible: boolean;
+    variant?: Variant;
 }
 
 /**
@@ -16,11 +16,11 @@ type InfoAlertProps = {
  * @constructor
  */
 
-export default function InfoAlert({text, visible, variant} : InfoAlertProps)
+export default function InfoAlert({text, visible, variant}: InfoAlertProps)
 {
     return (
         <Alert variant={variant} show={visible} transition
-               style={{width:'20%', position:"fixed", bottom:"20px", right:"20px"}} >
+               style={{width: '20%', position: "fixed", bottom: "20px", right: "20px"}}>
             <Alert.Heading style={{fontSize: "20px"}}>{text}</Alert.Heading>
         </Alert>
     );

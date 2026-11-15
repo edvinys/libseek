@@ -1,6 +1,6 @@
-import { BouncingDots } from "loading-dev";
+import {BouncingDots} from "loading-dev";
 
 export default function LoadingBouncingDots()
 {
-    return <BouncingDots size={30} />;
+    return <BouncingDots size={30}/>;
 }

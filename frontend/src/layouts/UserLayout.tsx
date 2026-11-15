@@ -1,8 +1,9 @@
 import NavBar from "../components/NavBar.tsx";
 import {Outlet, useNavigate} from "react-router-dom";
 import {useEffect} from "react";
-import ApiCaller from "../API/ApiCaller.ts";
+import Caller, {type Result} from "../API/Caller.ts";
 import Footer from "../components/Footer.tsx";
+import Auth from "../API/Auth.ts";
 
 export default function UserLayout()
 {
@@ -10,12 +11,13 @@ export default function UserLayout()
 
     useEffect((): void =>
     {
-        async function isAuthenticated() : Promise<void>
+        async function isAuthenticated(): Promise<void>
         {
-            let response : Response = await ApiCaller.authenticate();
+            let response: Result = await Auth.authenticate();
             if (response.ok)
-                navigate("/dashboard", {replace : true})
+                navigate("/dashboard", {replace: true})
         }
+
         void isAuthenticated()
     }, []);
     return (
@@ -29,9 +31,9 @@ export default function UserLayout()
                 }}
             />
             <main>
-                <Outlet />
+                <Outlet/>
             </main>
-            <Footer />
+            <Footer/>
         </>
     )
 }

@@ -13,7 +13,7 @@ export default function SearchBarButton({onSearch, onBadInputs}: SearchBarProps)
     const [text, setText] = useState("");
     const [badInputMessage, setBadInputMessage] = useState("");
 
-    function onBadInput() : void
+    function onBadInput(): void
     {
         onBadInputs();
         setBadInputMessage("Please enter something.");
@@ -42,8 +42,9 @@ export default function SearchBarButton({onSearch, onBadInputs}: SearchBarProps)
                                        }
                                    }
                                }}/>
-                        <Button type="button" variant={"outline-success"} className="register-button mb-3 d-block mx-auto rounded-pill"
-                                style={{marginTop: "10px", display:"flex", marginLeft:"auto",marginRight:"auto"}}
+                        <Button type="button" variant={"outline-success"}
+                                className="register-button mb-3 d-block mx-auto rounded-pill"
+                                style={{marginTop: "10px", display: "flex", marginLeft: "auto", marginRight: "auto"}}
                                 onClick={(e) =>
                                 {
                                     if (text == "")
@@ -55,7 +56,7 @@ export default function SearchBarButton({onSearch, onBadInputs}: SearchBarProps)
                                     }
                                 }}>
                             Search</Button>
-                        <p id="badInputMessage" style={{textAlign: "center", color:"darkred"}}>{badInputMessage}</p>
+                        <p id="badInputMessage" style={{textAlign: "center", color: "darkred"}}>{badInputMessage}</p>
                     </div>
                 </div>
             </div>

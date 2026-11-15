@@ -1,10 +1,10 @@
 import Table from "react-bootstrap/Table"
-import ApiCaller from "../API/ApiCaller.ts";
+import Caller from "../API/Caller.ts";
 import type Book from "../data/Book.ts";
 import {Children, isValidElement, type JSX, type ReactNode} from "react";
 
 export type AppTableProps<T> = {
-    values : T[];
+    values: T[];
     /** Should return mapped values including a `<tr key={...}> <td> {...} </td> </tr>` */
     /* Mapped values example:
             {books.map((book) : JSX.Element =>
@@ -21,11 +21,13 @@ export type AppTableProps<T> = {
     mappedValues: JSX.Element[];
     /** Headers to use for the table, should be in this format: `<th>[SOME VALUE HERE]</th>`*/
     headers: JSX.Element[];
-    hidden? : boolean;
+    hidden?: boolean;
 }
 
-export default function AppTable<T>({values = [], mappedValues,
-                                        hidden = values.length == 0, headers} : AppTableProps<T>)
+export default function AppTable<T>({
+                                        values = [], mappedValues,
+                                        hidden = values.length == 0, headers
+                                    }: AppTableProps<T>)
 {
     if (hidden)
         return <></>
@@ -37,7 +39,7 @@ export default function AppTable<T>({values = [], mappedValues,
             </tr>
             </thead>
             <tbody>
-                {mappedValues}
+            {mappedValues}
             </tbody>
         </Table>
     )

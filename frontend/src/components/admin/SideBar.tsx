@@ -34,12 +34,12 @@ import {
     cilUser,
 } from '@coreui/icons'
 
-import ApiCaller from "../../API/ApiCaller.ts";
+import Caller, {type Result} from "../../API/Caller.ts";
 import User from "../../data/User.ts";
-import {logout} from "../../authentication/logout.ts"
 import {useNavigate} from "react-router-dom";
 import libseekLogo from "../../../public/libseek-logo-horizontal-color.svg"
 import githubLogo from "../../assets/GitHub_logo.png"
+import Auth from "../../API/Auth.ts";
 
 export const SideBar = () =>
 {
@@ -50,11 +50,15 @@ export const SideBar = () =>
     {
         async function loadUser()
         {
-            const userInfo: User | null = await ApiCaller.getEmailNameSurname();
-            setUser(userInfo);
+            const result: Result<User | null> = await Caller.getEmailNameSurname();
+            if (result.ok)
+                setUser(result.fetchResult);
+            else
+                console.log("Error trying to get user credentials:" + result);
         }
+
         void loadUser()
-    },[]);
+    }, []);
 
     return (
         <CSidebar className="border-end min-vh-100" unfoldable={false}>
@@ -82,40 +86,40 @@ export const SideBar = () =>
 
                 {/* Books */}
                 <CNavGroup
-                    toggler={({ visible }) => (
+                    toggler={({visible}) => (
                         <>
-                            <CIcon customClassName="nav-icon" icon={cilBook} /> Books
+                            <CIcon customClassName="nav-icon" icon={cilBook}/> Books
                             <span className="nav-group-toggle-indicator">
-                <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
+                <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus}/>
               </span></>)} compact visible>
                     <CNavLink
                         onClick={() => navigate("/book/add")}
-                        style={{cursor: "pointer", paddingLeft:"25px"}}>
+                        style={{cursor: "pointer", paddingLeft: "25px"}}>
                         <CNavItem href="#">Add</CNavItem>
                     </CNavLink>
                     <CNavLink
                         onClick={() => navigate("/book/remove")}
-                        style={{cursor: "pointer", paddingLeft:"25px"}}>
+                        style={{cursor: "pointer", paddingLeft: "25px"}}>
                         <CNavItem href="#">Remove</CNavItem>
                     </CNavLink>
                 </CNavGroup>
 
                 {/* Authors */}
                 <CNavGroup
-                    toggler={({ visible }) => (
+                    toggler={({visible}) => (
                         <>
-                            <CIcon customClassName="nav-icon" icon={cilUser} /> Authors
+                            <CIcon customClassName="nav-icon" icon={cilUser}/> Authors
                             <span className="nav-group-toggle-indicator">
-                <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
+                <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus}/>
               </span></>)} compact visible>
                     <CNavLink
                         onClick={() => navigate("/author/add")}
-                        style={{cursor: "pointer", paddingLeft:"25px"}}>
+                        style={{cursor: "pointer", paddingLeft: "25px"}}>
                         <CNavItem href="#">Add</CNavItem>
                     </CNavLink>
                     <CNavLink
                         onClick={() => navigate("/author/remove")}
-                        style={{cursor: "pointer", paddingLeft:"25px"}}>
+                        style={{cursor: "pointer", paddingLeft: "25px"}}>
                         <CNavItem href="#">Remove</CNavItem>
                     </CNavLink>
                 </CNavGroup>
@@ -131,7 +135,7 @@ export const SideBar = () =>
 
                 {/* Coreui */}
                 <CNavItem href="https://coreui.io">
-                    <CIcon customClassName="nav-icon" icon={cilCloudDownload} /> Download CoreUI
+                    <CIcon customClassName="nav-icon" icon={cilCloudDownload}/> Download CoreUI
                 </CNavItem>
             </CSidebarNav>
 
@@ -143,36 +147,36 @@ export const SideBar = () =>
                         className="w-100 d-flex gap-2 p-1 align-items-center"
                         variant="ghost"
                     >
-                        <CAvatar shape="rounded" size="md" src={githubLogo} />
+                        <CAvatar shape="rounded" size="md" src={githubLogo}/>
                         <div className="small text-start d-sidebar-narrow-none">
                             <div className="fw-semibold">{user ? `${user.name} ${user.surname}` : "Loading..."} </div>
                             <div>{user ? `${user.email}` : "Loading..."}</div>
                         </div>
-                        <CIcon className="nav-icon ms-auto d-sidebar-narrow-none" icon={cilOptions} />
+                        <CIcon className="nav-icon ms-auto d-sidebar-narrow-none" icon={cilOptions}/>
                     </CDropdownToggle>
                     <CDropdownMenu className="w-100">
                         <CDropdownItem href="#">
                             <div className="d-flex align-items-center gap-2">
-                                <CIcon icon={cilUser} />
+                                <CIcon icon={cilUser}/>
                                 Account
                             </div>
                         </CDropdownItem>
                         <CDropdownItem href="#">
                             <div className="d-flex align-items-center gap-2">
-                                <CIcon icon={cilCreditCard} />
+                                <CIcon icon={cilCreditCard}/>
                                 Billing
                             </div>
                         </CDropdownItem>
                         <CDropdownItem href="#">
                             <div className="d-flex align-items-center gap-2">
-                                <CIcon icon={cilSettings} />
+                                <CIcon icon={cilSettings}/>
                                 Settings
                             </div>
                         </CDropdownItem>
-                        <CDropdownDivider />
-                        <CDropdownItem onClick={logout}>
+                        <CDropdownDivider/>
+                        <CDropdownItem onClick={() => Auth.logout()}>
                             <div className="d-flex align-items-center gap-2">
-                                <CIcon icon={cilAccountLogout} />
+                                <CIcon icon={cilAccountLogout}/>
                                 Logout
                             </div>
                         </CDropdownItem>

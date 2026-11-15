@@ -1,11 +1,11 @@
 export default class Author
 {
-    public id : number | null;
-    public name : string;
-    public surname : string;
-    public birthdate : Date | null;
+    public id: number | null;
+    public name: string;
+    public surname: string;
+    public birthdate: Date | null;
 
-    constructor(id: number | null = null, name : string, surname : string, birthdate : Date | null = null)
+    constructor(id: number | null = null, name: string, surname: string, birthdate: Date | null = null)
     {
         this.id = id;
         this.name = name;

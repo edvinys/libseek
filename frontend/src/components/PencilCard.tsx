@@ -1,15 +1,23 @@
 import "react"
 import {useEffect, useState} from "react";
-import ApiCaller from "../API/ApiCaller.ts";
+import Caller, {type Result} from "../API/Caller.ts";
 
 export default function PencilCard()
 {
     const [countBooks, setCountBooks] = useState<number>(0);
 
-    useEffect(() => {
-
-        void ApiCaller.getCountOfBooks().then(setCountBooks)
-    },[])
+    useEffect(() =>
+    {
+        void Caller.getCountOfBooks().then((result: Result<number>) =>
+        {
+            if (result.ok)
+            {
+                setCountBooks(result.fetchResult);
+            }
+            else
+                console.log("Error after fetching count of books");
+        })
+    }, [])
 
     // <i className="icon-pencil primary font-large-2 float-left"></i>
     return (
@@ -20,7 +28,8 @@ export default function PencilCard()
                         <div className="card-body">
                             <div className="media d-flex">
                                 <div className="align-self-center">
-                                    <img src="src/assets/book_stack.png" alt="" className="float-left" style={{width: 50}}></img>
+                                    <img src="src/assets/book_stack.png" alt="" className="float-left"
+                                         style={{width: 50}}></img>
                                 </div>
                                 <div className="ms-auto text-end">
                                     <h3>{countBooks}</h3>

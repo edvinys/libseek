@@ -1,4 +1,4 @@
-import ApiCaller, {type Result} from "../API/ApiCaller.ts";
+import Caller, {type Result} from "../API/Caller.ts";
 import Author from "../data/Author.ts";
 import useNotification from "./useNotification.ts";
 import {useState} from "react";
@@ -14,20 +14,20 @@ export default function useBookRemoval()
 
     async function removeBook(book: Book): Promise<void>
     {
-        const success : boolean = await ApiCaller.removeBook(book);
+        const success: boolean = await Caller.removeBook(book);
         if (success)
         {
             books.splice(books.indexOf(book), 1);
             setBooks(books);
 
-            let outerMessage : string = "The id we received from our end was not valid."
+            let outerMessage: string = "The id we received from our end was not valid."
             if (removeAuthor)
             {
                 if (typeof book.id == "string")
                 {
-                    const id : number = Number.parseInt(book.id);
-                    const author : Author = new Author(id, book.authorName, book.authorSurname);
-                    const response : Result = await ApiCaller.removeAuthor(author);
+                    const id: number = Number.parseInt(book.id);
+                    const author: Author = new Author(id, book.authorName, book.authorSurname);
+                    const response: Result = await Caller.removeAuthor(author);
                     if (response.ok)
                     {
                         SuccessfullyRemoved();
@@ -51,7 +51,7 @@ export default function useBookRemoval()
 
     }
 
-    function SuccessfullyRemoved() : void
+    function SuccessfullyRemoved(): void
     {
         setNotificationVariant("success");
         showNotification("Removed", 1500);
@@ -67,5 +67,6 @@ export default function useBookRemoval()
         setNotificationVariant,
         removeAuthor,
         setRemoveAuthor,
-        removeBook};
+        removeBook
+    };
 }

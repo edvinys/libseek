@@ -1,34 +1,39 @@
 import {useEffect, useState} from "react";
-import ApiCaller from "../API/ApiCaller.ts"
+import Caller, {type Result} from "../API/Caller.ts"
 import {LoadingSpinner} from "../components/LoadingSpinner.tsx";
 import {type NavigateFunction, Outlet, useNavigate} from "react-router-dom";
 import {SideBar} from "../components/admin/SideBar.tsx";
+import Auth from "../API/Auth.ts";
 
 export default function AdminLayout()
 {
-    const[isLoading, setIsLoading] = useState<boolean>(true);
-    let navigate : NavigateFunction = useNavigate();
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+    let navigate: NavigateFunction = useNavigate();
 
     useEffect((): void =>
     {
-        async function isAuthenticated() : Promise<void>
+        async function isAuthenticated(): Promise<void>
         {
-            let response : Response = await ApiCaller.authenticate();
+            let response: Result = await Auth.authenticate();
             if (!response.ok)
-                navigate("/", {replace : true})
+                navigate("/", {replace: true})
 
-            setTimeout(() => {setIsLoading(!response.ok);}, 500);
+            setTimeout(() =>
+            {
+                setIsLoading(!response.ok);
+            }, 500);
         }
+
         void isAuthenticated()
     }, []);
     if (isLoading)
-        return <LoadingSpinner />
+        return <LoadingSpinner/>
     else
-        return(
+        return (
             <div className="d-flex min-vh-100">
-            <SideBar />
-            <main className="flex-grow-1 p-4" style={{backgroundColor: "#F8F6F0"}}>
-                <Outlet />
-            </main>
-        </div>)
+                <SideBar/>
+                <main className="flex-grow-1 p-4" style={{backgroundColor: "#F8F6F0"}}>
+                    <Outlet/>
+                </main>
+            </div>)
 }

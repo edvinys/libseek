@@ -3,12 +3,13 @@ import {defineConfig, type Plugin} from 'vite'
 
 // https://vite.dev/config/
 
-function cleanAboutUrl(): Plugin {
-  return {
-    name: 'clean-about-url',
-  };
+function cleanAboutUrl(): Plugin
+{
+    return {
+        name: 'clean-about-url',
+    };
 }
 
 export default defineConfig({
-  plugins: [react(), cleanAboutUrl()],
+    plugins: [react(), cleanAboutUrl()],
 })

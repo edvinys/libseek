@@ -2,7 +2,7 @@ import {type SubmitEvent, useState} from "react";
 import Form from "react-bootstrap/esm/Form";
 import {Button} from "react-bootstrap";
 import User from "../data/User.ts";
-import ApiCaller, {type Result} from "../API/ApiCaller.ts";
+import Caller, {type Result} from "../API/Caller.ts";
 import useNotification from "../hooks/useNotification.ts";
 import InfoAlert from "../components/InfoAlert.tsx";
 import type {Variant} from "react-bootstrap/cjs/types";
@@ -15,7 +15,8 @@ export default function RegisterForm()
     const {notificationVisible, notificationText, showNotification} = useNotification();
     const [notificationVariant, setNotificationVariant] = useState<Variant>("success");
 
-    const handleSubmit = (event : SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = (event: SubmitEvent<HTMLFormElement>) =>
+    {
         const form = event.currentTarget;
         event.preventDefault();
         setValidated(true);
@@ -27,22 +28,22 @@ export default function RegisterForm()
         }
 
         void Register();
+
         async function Register()
         {
             if (password != repeat) return;
 
-            const name : string = String(data.get("registrationName") ?? "");
-            const surname : string = String(data.get("registrationSurname") ?? "");
-            const email : string = String(data.get("registrationEmail") ?? "");
+            const name: string = String(data.get("registrationName") ?? "");
+            const surname: string = String(data.get("registrationSurname") ?? "");
+            const email: string = String(data.get("registrationEmail") ?? "");
 
-            const user : User = new User(email, name, surname);
-            const result : Result = await ApiCaller.registerUser(user, password);
+            const user: User = new User(email, name, surname);
+            const result: Result = await Caller.registerUser(user, password);
             if (result.ok)
             {
                 setNotificationVariant("success");
                 showNotification("Success!", 1500);
             }
-
             else
             {
                 setNotificationVariant("danger");
@@ -54,14 +55,14 @@ export default function RegisterForm()
 
     };
 
-    const mismatch : boolean = repeat.length > 0 && password != repeat;
+    const mismatch: boolean = repeat.length > 0 && password != repeat;
 
     return <>
         <Form noValidate validated={validated} onSubmit={handleSubmit}>
             <h3 className="text-center mb-4">Registration</h3>
             {/* Name */}
             <Form.FloatingLabel controlId="registrationName" label="Name*" className="mb-3">
-                <Form.Control name="registrationName" type="text" placeholder="John" required />
+                <Form.Control name="registrationName" type="text" placeholder="John" required/>
                 <Form.Control.Feedback type="invalid">
                     Please enter a valid name.
                 </Form.Control.Feedback>
@@ -71,7 +72,7 @@ export default function RegisterForm()
             {/* Surname */}
 
             <Form.FloatingLabel controlId="registrationSurname" label="Surname*" className="mb-3">
-                <Form.Control name="registrationSurname" type="text" placeholder="Doe" required />
+                <Form.Control name="registrationSurname" type="text" placeholder="Doe" required/>
                 <Form.Control.Feedback type="invalid">
                     Please enter a valid surname.
                 </Form.Control.Feedback>

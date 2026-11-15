@@ -1,9 +1,10 @@
-import { useState } from "react";
+import {useState} from "react";
 
 export default function useNotification(): {
     notificationVisible: boolean;
     notificationText: string;
-    showNotification: (text: string, ms: number) => void; }
+    showNotification: (text: string, ms: number) => void;
+}
 {
     const [visible, setVisible] = useState(false);
     const [text, setText] = useState("");
@@ -12,7 +13,8 @@ export default function useNotification(): {
     {
         setVisible(true);
         setText(text);
-        setTimeout(() => {
+        setTimeout(() =>
+        {
             setVisible(false);
         }, ms);
     };

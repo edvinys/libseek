@@ -1,4 +1,4 @@
-import { createRoot } from 'react-dom/client'
+import {createRoot} from 'react-dom/client'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import Front from './pages/Front'
 import {BrowserRouter, Route, Routes} from "react-router-dom";
@@ -21,19 +21,19 @@ import ForgotPassword from "./pages/ForgotPassword.tsx";
 createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
         <Routes>
-            <Route element={<UserLayout />} >
-                <Route path="" element={<Front />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/register" element ={<Register />} />
-                <Route path="/forgot/password" element={<ForgotPassword />} />
+            <Route element={<UserLayout/>}>
+                <Route path="" element={<Front/>}/>
+                <Route path="/about" element={<About/>}/>
+                <Route path="/register" element={<Register/>}/>
+                <Route path="/forgot/password" element={<ForgotPassword/>}/>
             </Route>
-            <Route element={<AdminLayout />}>
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/book/add" element={<BookAdd />} />
-                <Route path="/book/remove" element={<BookRemove />} />
-                <Route path="/reservations" element = {<Reservations />} />
-                <Route path="/author/add" element={<AuthorAdd />} />
-                <Route path="/author/remove" element={<AuthorRemove />} />
+            <Route element={<AdminLayout/>}>
+                <Route path="/dashboard" element={<Dashboard/>}/>
+                <Route path="/book/add" element={<BookAdd/>}/>
+                <Route path="/book/remove" element={<BookRemove/>}/>
+                <Route path="/reservations" element={<Reservations/>}/>
+                <Route path="/author/add" element={<AuthorAdd/>}/>
+                <Route path="/author/remove" element={<AuthorRemove/>}/>
             </Route>
         </Routes>
     </BrowserRouter>
