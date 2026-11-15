@@ -13,7 +13,7 @@ using System.Data.Common;
 namespace Library.Controllers
 {
     [ApiController]
-    [Authorize]
+    [Authorize("AdminOnly")]
     public class BooksController : Controller
     {
         private readonly LibraryContext DB;
@@ -86,10 +86,7 @@ namespace Library.Controllers
         public async Task<IActionResult> GetCountOfBooks()
         {
             int count = await DB.Books.CountAsync();
-            return Ok(new
-            {
-                Count = count
-            });
+            return Ok(count);
         }
 
         [HttpGet("api/books")]
