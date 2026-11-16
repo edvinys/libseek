@@ -1,12 +1,15 @@
 using Library.Database;
 using Library.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using StackExchange.Redis.Extensions.Core.Configuration;
 using StackExchange.Redis.Extensions.System.Text.Json;
 using System.Text;
+using System.Threading.RateLimiting;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 var builder = WebApplication.CreateBuilder(args);
 string frontendURL = builder.Configuration["URL:frontend"]
@@ -73,10 +76,12 @@ builder.Services.AddSwaggerGen(options =>
             Array.Empty<string>()
         }
     });
+    
 });
 
 //---- Add authentication
-string? jwtKey = builder.Configuration["JWTConfig:Key"];
+string? jwtKey = builder.Configuration["JWTConfig:Key"]
+    ?? throw new Exception("JWT key was not found");
 
 builder.Services
   .AddAuthentication(option =>
@@ -97,7 +102,6 @@ builder.Services
         ValidateIssuer = true,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true
-
     };
     option.Events = new JwtBearerEvents
     {
@@ -106,6 +110,7 @@ builder.Services
             context.Token = context.Request.Cookies["sid"];
             return Task.CompletedTask;
         },
+
         OnAuthenticationFailed = context =>
         {
             Console.WriteLine($"{context.Exception.Message}");
@@ -117,6 +122,33 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("AdminOnly", policy => policy.RequireRole("admin"));
 
+});
+
+//---- Add rate limiting
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // GLOBAL RATE LIMITER
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
+    {
+        string clientId = httpContext.Connection.RemoteIpAddress?.ToString()
+            ?? "unknown";
+
+        return RateLimitPartition.GetTokenBucketLimiter(clientId, factory: _ => new TokenBucketRateLimiterOptions
+        {
+            TokenLimit = 10, // allow only 100 tokens in bucket
+            TokensPerPeriod = 50, // restore half after replenishment
+            ReplenishmentPeriod = TimeSpan.FromMinutes(1) // restore after a minute 
+        });
+    });
+    options.AddTokenBucketLimiter("fixed", config =>
+    {
+        config.TokenLimit = 100; // allow only 100 tokens in bucket
+        config.TokensPerPeriod = 50; // restore half after replenishment
+        config.ReplenishmentPeriod = TimeSpan.FromMinutes(1); // restore after a minute
+    });
 });
 
 //---- Build
@@ -134,6 +166,7 @@ app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.UseRateLimiter();
 app.MapControllers();
 
 app.Run();
