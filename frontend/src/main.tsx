@@ -10,7 +10,7 @@ import "@coreui/coreui/dist/css/coreui.min.css";
 import "../style.css";
 import BookRemove from "./pages/admin/BookRemove.tsx";
 import About from "./pages/About.tsx";
-import UserLayout from "./layouts/UserLayout.tsx";
+import FrontLayout from "./layouts/FrontLayout.tsx";
 import Register from "./pages/Register.tsx";
 import Reservations from "./pages/admin/Reservations.tsx";
 import AuthorAdd from "./pages/admin/AuthorAdd.tsx";
@@ -21,7 +21,7 @@ import ForgotPassword from "./pages/ForgotPassword.tsx";
 createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
         <Routes>
-            <Route element={<UserLayout/>}>
+            <Route element={<FrontLayout/>}>
                 <Route path="" element={<Front/>}/>
                 <Route path="/about" element={<About/>}/>
                 <Route path="/register" element={<Register/>}/>
