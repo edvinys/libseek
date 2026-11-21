@@ -29,11 +29,11 @@ export default class Auth
 
             switch (responseText)
             {
-                case Roles.ADMIN:
-                    fetchResult = Roles.ADMIN;
+                case Roles.Admin:
+                    fetchResult = Roles.Admin;
                     break;
-                case Roles.USER:
-                    fetchResult = Roles.USER;
+                case Roles.User:
+                    fetchResult = Roles.User;
                     break;
                 default:
                     errorMessage = "Unrecognized role.";
