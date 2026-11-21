@@ -4,6 +4,7 @@ import {LoadingSpinner} from "../components/LoadingSpinner.tsx";
 import {type NavigateFunction, Outlet, useNavigate} from "react-router-dom";
 import {SideBar} from "../components/admin/SideBar.tsx";
 import Auth from "../API/Auth.ts";
+import {Roles} from "../enums/Roles.ts";
 
 export default function AdminLayout()
 {
@@ -14,8 +15,8 @@ export default function AdminLayout()
     {
         async function isAuthenticated(): Promise<void>
         {
-            let response: Result = await Auth.authenticate();
-            if (!response.ok)
+            let response: Result<Roles | null> = await Auth.authenticate();
+            if (!response.ok || response.fetchResult != Roles.Admin)
                 navigate("/", {replace: true})
 
             setTimeout(() =>
