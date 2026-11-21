@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-
-namespace Library.Services
+﻿namespace Library.Services
 {
     public interface IEmailService
     {

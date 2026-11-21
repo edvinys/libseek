@@ -14,7 +14,7 @@ public partial class Author
 
     public virtual ICollection<Book> Books { get; set; } = new List<Book>();
 
-    public Author() {}
+    public Author() { }
 
     public Author(AuthorRecord authorRecord)
     {
@@ -25,6 +25,7 @@ public partial class Author
                 $" {authorRecord.Name} {authorRecord.Surname}");
 
     }
+
     public Author(BookRecord bookRecord)
     {
         Name = bookRecord.AuthorName;

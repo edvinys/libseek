@@ -8,6 +8,5 @@ namespace Library.Records
         [Required] string Name,
         string Surname,
         DateOnly? Birthdate
- 
     );
 }

@@ -5,7 +5,7 @@ namespace Library.Services
 {
     public class SmtpEmailService : IEmailService
     {
-        private readonly IConfiguration Configuration; 
+        private readonly IConfiguration Configuration;
 
         public SmtpEmailService(IConfiguration configuration)
         {

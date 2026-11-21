@@ -22,6 +22,7 @@ public partial class User
     {
 
     }
+
     public User(string name, string surname, string email, string password)
     {
         Name = name;
@@ -29,7 +30,8 @@ public partial class User
         Email = email;
         PasswordHash = BCrypt.Net.BCrypt.HashPassword(password);
     }
-    public User(UserRecord userRecord) : this(userRecord.Name , userRecord.Surname,
+
+    public User(UserRecord userRecord) : this(userRecord.Name, userRecord.Surname,
         userRecord.Email, userRecord.Password)
     {
     }

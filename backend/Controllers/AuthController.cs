@@ -6,9 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
-using MimeKit;
 using StackExchange.Redis.Extensions.Core.Abstractions;
-using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -126,10 +124,21 @@ namespace Library.Controllers
     [ApiController]
     public class ValidateUser : ControllerBase
     {
+        IAuthService Auth;
+        public ValidateUser(IAuthService authService)
+        {
+            Auth = authService;
+        }
+
         [HttpGet("api/auth")]
         public IActionResult AuthenticateToken()
         {
-            return Accepted();
+            string? token = Request.Cookies["sid"];
+            if (token is null)
+                return BadRequest("Could not get the session id (JWT token)");
+
+            string role = Auth.GetRole(token);
+            return Ok(role);
         }
     }
 }

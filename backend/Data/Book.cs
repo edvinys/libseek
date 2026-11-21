@@ -13,7 +13,9 @@ public partial class Book : IEquatable<Book>
     public int AuthorId { get; set; }
 
     public virtual ICollection<BookCopy> BookCopies { get; set; } = new List<BookCopy>();
+
     public Book() { }
+
     public Book(BookRecord bookRecord)
     {
         Id = bookRecord.ID;

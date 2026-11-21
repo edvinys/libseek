@@ -9,7 +9,6 @@ using StackExchange.Redis.Extensions.Core.Configuration;
 using StackExchange.Redis.Extensions.System.Text.Json;
 using System.Text;
 using System.Threading.RateLimiting;
-using static Org.BouncyCastle.Math.EC.ECCurve;
 
 var builder = WebApplication.CreateBuilder(args);
 string frontendURL = builder.Configuration["URL:frontend"]
@@ -49,7 +48,7 @@ builder.Services.AddControllers();
 
 //---- Add custom services
 // Use scoped since they touch the database.
-builder.Services.AddScoped<IEmailService, SmtpEmailService>(); 
+builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 //---- Configure swagger, accept JWT Auth
@@ -76,7 +75,7 @@ builder.Services.AddSwaggerGen(options =>
             Array.Empty<string>()
         }
     });
-    
+
 });
 
 //---- Add authentication
