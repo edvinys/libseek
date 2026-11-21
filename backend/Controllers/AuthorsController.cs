@@ -4,13 +4,11 @@ using Library.Records;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using StackExchange.Redis.Extensions.Core.Abstractions;
-using System.Reflection.Metadata.Ecma335;
 
 namespace Library.Controllers
 {
     [ApiController]
-    [Authorize]
+    [Authorize("AdminOnly")]
     public class AuthorsController : Controller
     {
         private readonly LibraryContext DB;
@@ -57,7 +55,7 @@ namespace Library.Controllers
             if (string.IsNullOrWhiteSpace(authorsQuery.NameOrSurname))
                 return BadRequest("The text was empty.");
 
-            List<Author> authors = 
+            List<Author> authors =
                 DB.Authors.Where(author => author.Name.Contains(authorsQuery.NameOrSurname) ||
                                            author.Surname.Contains(authorsQuery.NameOrSurname)).ToList();
 
