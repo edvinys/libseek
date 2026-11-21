@@ -1,5 +1,6 @@
 import Caller, {type Result} from "./Caller.ts";
 import {useNavigate} from "react-router-dom";
+import {Roles} from "../enums/Roles.ts";
 
 export default class Auth
 {
@@ -10,7 +11,7 @@ export default class Auth
     {
     }
 
-    static async authenticate(): Promise<Result>
+    static async authenticate(): Promise<Result<Roles | null>>
     {
         try
         {
@@ -22,18 +23,34 @@ export default class Auth
                 }
             );
 
-            if (response.status == 202)
+            const responseText: string = await response.text();
+            let fetchResult : Roles | null = null;
+            let errorMessage : string = "";
+
+            switch (responseText)
             {
-                return {ok: true, fetchResult: undefined};
+                case Roles.ADMIN:
+                    fetchResult = Roles.ADMIN;
+                    break;
+                case Roles.USER:
+                    fetchResult = Roles.USER;
+                    break;
+                default:
+                    errorMessage = "Unrecognized role.";
             }
+
+            if (errorMessage != "")
+                return {ok: false, error: errorMessage};
+
+            if (response.status == 200)
+                return {ok: true, fetchResult: fetchResult};
+
             else if (response.status == 401)
-            {
                 return {ok: false, error: "Unauthorized"};
-            }
         }
         catch (e)
         {
-            console.log("Error trying to authenticate user.");
+            console.log("Error trying to authenticate user. " + e);
         }
 
         return {ok: false, error: "It is likely that the server is offline."};
