@@ -47,6 +47,21 @@ namespace Library.Services
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
+        public string GetRole(string token)
+        {
+            if (string.IsNullOrWhiteSpace(token))
+                throw new ArgumentException("GetRole(string token) in AuthService received a null or empty string");
+
+            var jwtToken = (JwtSecurityToken)new JwtSecurityTokenHandler().ReadToken(token);
+            Claim? roleClaim = jwtToken.Claims.FirstOrDefault(claim => claim.Type is ClaimTypes.Role);
+
+            if (roleClaim == null)
+                throw new ArgumentException("GetRole(string token) in AuthService could not recognize the claim" +
+                    "from the JWT token.");
+
+            return roleClaim.Value;
+        }
+
         public bool IsValidEmail(string email)
         {
             char[] emailMustHave = { '@', '.' };
