@@ -1,7 +1,5 @@
 import Table from "react-bootstrap/Table"
-import Caller from "../API/Caller.ts";
-import type Book from "../data/Book.ts";
-import {Children, isValidElement, type JSX, type ReactNode} from "react";
+import {type JSX} from "react";
 
 export type AppTableProps<T> = {
     values: T[];

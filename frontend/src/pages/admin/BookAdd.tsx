@@ -1,6 +1,6 @@
 import type Book from "../../data/Book.ts";
 import Caller from "../../API/Caller.ts";
-import {type SubmitEvent, useEffect, useState} from "react";
+import {type SubmitEvent, useState} from "react";
 import useNotification from "../../hooks/useNotification.ts";
 import type {Variant} from "react-bootstrap/cjs/types";
 import AppForm from "../../forms/AppForm.tsx";

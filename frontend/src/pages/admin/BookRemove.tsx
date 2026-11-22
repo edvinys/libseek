@@ -1,6 +1,5 @@
-import AppTable from "../../components/AppTable.tsx";
 import SearchBarButton from "../../components/SearchBarButton.tsx";
-import {type JSX, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import type Book from "../../data/Book.ts";
 import Caller, {type Result} from "../../API/Caller.ts";
 import InfoAlert from "../../components/InfoAlert.tsx";
