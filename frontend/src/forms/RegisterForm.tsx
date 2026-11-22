@@ -6,6 +6,7 @@ import Caller, {type Result} from "../API/Caller.ts";
 import useNotification from "../hooks/useNotification.ts";
 import InfoAlert from "../components/InfoAlert.tsx";
 import type {Variant} from "react-bootstrap/cjs/types";
+import LoadingBouncingDots from "../components/LoadingBouncingDots.tsx";
 
 export default function RegisterForm()
 {
@@ -14,6 +15,8 @@ export default function RegisterForm()
     const [repeat, setRepeat] = useState("");
     const {notificationVisible, notificationText, showNotification} = useNotification();
     const [notificationVariant, setNotificationVariant] = useState<Variant>("success");
+    const [buttonDisabled, setButtonDisabled] = useState<boolean>(false);
+
 
     const handleSubmit = (event: SubmitEvent<HTMLFormElement>) =>
     {
@@ -27,7 +30,9 @@ export default function RegisterForm()
             return;
         }
 
+        setButtonDisabled(true);
         void Register();
+        setButtonDisabled(false);
 
         async function Register()
         {
@@ -49,8 +54,6 @@ export default function RegisterForm()
                 setNotificationVariant("danger");
                 showNotification("Error! " + result.error, 1500);
             }
-
-
         }
 
     };
@@ -123,10 +126,15 @@ export default function RegisterForm()
                 </Form.Control.Feedback>
             </Form.FloatingLabel>
 
+            <div hidden={!buttonDisabled} style={{display: "flex", justifyContent: "center"}}>
+                <LoadingBouncingDots/>
+            </div>
+
             {/* Button */}
             <Button type="submit"
                     variant="outline-success"
-                    className={"register-button mb-3 d-block mx-auto rounded-pill"} disabled={mismatch && !password}>
+                    className={"register-button mb-3 d-block mx-auto rounded-pill"}
+                    disabled={mismatch && !password || buttonDisabled}>
                 Register
             </Button>
         </Form>
