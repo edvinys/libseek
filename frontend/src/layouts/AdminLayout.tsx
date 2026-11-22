@@ -1,33 +1,18 @@
-import {useEffect, useState} from "react";
-import Caller, {type Result} from "../API/Caller.ts"
 import {LoadingSpinner} from "../components/LoadingSpinner.tsx";
 import {type NavigateFunction, Outlet, useNavigate} from "react-router-dom";
 import {SideBar} from "../components/admin/SideBar.tsx";
-import Auth from "../API/Auth.ts";
 import {Roles} from "../enums/Roles.ts";
+import useAuth from "../auth/useAuth.ts";
 
 export default function AdminLayout()
 {
-    const [isLoading, setIsLoading] = useState<boolean>(true);
     let navigate: NavigateFunction = useNavigate();
+    const {role, loading} = useAuth();
 
-    useEffect((): void =>
-    {
-        async function isAuthenticated(): Promise<void>
-        {
-            let response: Result<Roles | null> = await Auth.authenticate();
-            if (!response.ok || response.fetchResult != Roles.Admin)
-                navigate("/", {replace: true})
+    if (role != Roles.Admin)
+        navigate("/", {replace: true})
 
-            setTimeout(() =>
-            {
-                setIsLoading(!response.ok);
-            }, 500);
-        }
-
-        void isAuthenticated()
-    }, []);
-    if (isLoading)
+    if (loading)
         return <LoadingSpinner/>
     else
         return (
