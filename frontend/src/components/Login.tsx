@@ -1,9 +1,8 @@
 import {useState} from "react";
-import login from "../API/Auth.ts"
+import Auth from "../API/Auth.ts"
 import {Link, useNavigate} from "react-router-dom";
 import LoadingBouncingDots from "./LoadingBouncingDots.tsx";
-import Auth from "../API/Auth.ts";
-import type {Result} from "../API/Caller.ts";
+import useAuth from "../auth/useAuth.ts";
 
 export default function Login()
 {
@@ -12,6 +11,7 @@ export default function Login()
     const [message, setMessage] = useState("");
     const [messageColor, setMessageColor] = useState("");
     const [buttonDisabled, setButtonDisabled] = useState(false);
+    const {refreshRole} = useAuth();
     const urlIfAuthorized: string = "/dashboard";
     const navigate = useNavigate();
 
@@ -46,6 +46,7 @@ export default function Login()
                     console.log("Ok");
                     setMessageColor("green");
                     setMessage("Login successful");
+                    await refreshRole();
                     navigate(urlIfAuthorized, {replace: true});
                 }
                 else if (loginResponse.status == 500)
