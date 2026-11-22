@@ -7,13 +7,14 @@ export default function Front()
         <>
             <h1
                 className="font-family-poppins-bold darker-green-color"
-                style={{ textAlign: 'center', marginTop: '100px', fontSize: '100px' }}>
+                style={{textAlign: 'center', marginTop: '100px', fontSize: '100px'}}>
                 <Typewriter
                     options={{
-                        strings : 'Reserve your <span class="bright-orange-color">book.</span>',
+                        strings: 'Reserve your <span class="bright-orange-color">book.</span>',
                         delay: 120,
                         cursor: '',
-                        autoStart: true}} />
+                        autoStart: true
+                    }}/>
             </h1>
             {/*<h1 className="font-family-poppins-bold darker-green-color"*/}
             {/*    style={{*/}
