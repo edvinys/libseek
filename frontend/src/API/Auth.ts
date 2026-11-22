@@ -1,5 +1,4 @@
 import Caller, {type Result} from "./Caller.ts";
-import {useNavigate} from "react-router-dom";
 import {Roles} from "../enums/Roles.ts";
 
 export default class Auth
@@ -24,8 +23,8 @@ export default class Auth
             );
 
             const responseText: string = await response.text();
-            let fetchResult : Roles | null = null;
-            let errorMessage : string = "";
+            let fetchResult: Roles | null = null;
+            let errorMessage: string = "";
 
             switch (responseText)
             {
@@ -95,11 +94,5 @@ export default class Auth
                 credentials: "include",
             }
         );
-        const isBaseUrl: boolean = document.baseURI == this.baseUrl;
-
-        if (isBaseUrl)
-            window.location.reload();
-        else
-            window.location.replace("");
     }
 }
