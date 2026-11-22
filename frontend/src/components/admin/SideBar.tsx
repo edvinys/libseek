@@ -1,21 +1,19 @@
 import React, {useEffect, useState} from 'react'
 import {
     CAvatar,
-    CBadge,
     CDropdown,
     CDropdownDivider,
     CDropdownItem,
     CDropdownMenu,
     CDropdownToggle,
+    CNavGroup,
+    CNavItem,
+    CNavLink,
     CSidebar,
     CSidebarBrand,
     CSidebarFooter,
     CSidebarHeader,
     CSidebarNav,
-    CNavGroup,
-    CNavItem,
-    CNavTitle,
-    CButton, CNavLink,
 } from '@coreui/react'
 
 import CIcon from '@coreui/icons-react'
@@ -28,9 +26,7 @@ import {
     cilMinus,
     cilOptions,
     cilPlus,
-    cilPuzzle,
     cilSettings,
-    cilSpeedometer,
     cilUser,
 } from '@coreui/icons'
 
@@ -39,12 +35,13 @@ import User from "../../data/User.ts";
 import {useNavigate} from "react-router-dom";
 import libseekLogo from "../../../public/libseek-logo-horizontal-color.svg"
 import githubLogo from "../../assets/GitHub_logo.png"
-import Auth from "../../API/Auth.ts";
+import useAuth from "../../auth/useAuth.ts";
 
 export const SideBar = () =>
 {
     const [user, setUser] = useState<User | null>(null);
     const navigate = useNavigate();
+    const {logout} = useAuth();
 
     useEffect((): void =>
     {
@@ -59,6 +56,12 @@ export const SideBar = () =>
 
         void loadUser()
     }, []);
+
+    async function handleLogout(): Promise<void>
+    {
+        await logout();
+        navigate("", {replace: true})
+    }
 
     return (
         <CSidebar className="border-end min-vh-100" unfoldable={false}>
@@ -174,7 +177,7 @@ export const SideBar = () =>
                             </div>
                         </CDropdownItem>
                         <CDropdownDivider/>
-                        <CDropdownItem onClick={() => Auth.logout()}>
+                        <CDropdownItem onClick={() => handleLogout()}>
                             <div className="d-flex align-items-center gap-2">
                                 <CIcon icon={cilAccountLogout}/>
                                 Logout
