@@ -1,11 +1,10 @@
 import PencilCard from "../../components/PencilCard.tsx";
-import AppTable from "../../components/AppTable.tsx";
-import {type JSX, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import type Book from "../../data/Book.ts";
 import Caller, {type Result} from "../../API/Caller.ts";
 import BookTable from "../../components/admin/BookTable.tsx";
 
-export default function Dashboard()
+export default function AdminDashboard()
 {
     const [books, setBooks] = useState<Book[]>([]);
 
