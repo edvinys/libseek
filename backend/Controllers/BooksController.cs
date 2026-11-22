@@ -51,11 +51,12 @@ namespace Library.Controllers
 
                 if (!authorExists)
                 {
-                    if (bookRecord.AuthorBirthdate == null) return Conflict(new
-                    {
-                        message = $"{bookRecord.Title} exists"
-                        + $" but {authorNameSurname} birth date is not specified"
-                    });
+                    if (bookRecord.AuthorBirthdate is null) 
+                        return Conflict(new
+                        {
+                            message = $"{bookRecord.Title} exists"
+                            + $" but {authorNameSurname} birth date is not specified"
+                        });
 
                     author = new Author(bookRecord);
 

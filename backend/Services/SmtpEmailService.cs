@@ -25,7 +25,7 @@ namespace Library.Services
             string frontendURL = Configuration["URL:frontend"]
                 ?? throw new InvalidOperationException("Gmail:Email was not found in appsettings.json");
 
-            message.From.Add(new MailboxAddress("Libseek", thisEmail));
+            message.From.Add(new MailboxAddress("libseek", thisEmail));
             message.To.Add(new MailboxAddress(null, receiverEmail));
 
             message.Subject = "Password reset";
@@ -72,8 +72,6 @@ namespace Library.Services
                 await smtp.SendAsync(message);
                 await smtp.DisconnectAsync(true);
             }
-
-            return;
         }
     }
 }

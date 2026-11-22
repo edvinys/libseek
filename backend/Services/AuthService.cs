@@ -53,10 +53,8 @@ namespace Library.Services
                 throw new ArgumentException("GetRole(string token) in AuthService received a null or empty string");
 
             var jwtToken = (JwtSecurityToken)new JwtSecurityTokenHandler().ReadToken(token);
-            Claim? roleClaim = jwtToken.Claims.FirstOrDefault(claim => claim.Type is ClaimTypes.Role);
-
-            if (roleClaim == null)
-                throw new ArgumentException("GetRole(string token) in AuthService could not recognize the claim" +
+            Claim? roleClaim = jwtToken.Claims.FirstOrDefault(claim => claim.Type is ClaimTypes.Role)
+                ?? throw new ArgumentException("GetRole(string token) in AuthService could not recognize the claim" +
                     "from the JWT token.");
 
             return roleClaim.Value;
@@ -89,7 +87,7 @@ namespace Library.Services
             user = DB.Users
                 .FirstOrDefault(user => user.Email.ToLower() == email.ToLower());
 
-            if (user == null)
+            if (user is null)
                 return false;
 
             return BCrypt.Net.BCrypt.Verify(password, user.PasswordHash);

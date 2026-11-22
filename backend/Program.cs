@@ -24,7 +24,7 @@ builder.Services.AddDbContext<LibraryContext>(options =>
 builder.Services.AddStackExchangeRedisExtensions<SystemTextJsonSerializer>(new RedisConfiguration()
 {
     ConnectionString = builder.Configuration["ConnectionStrings:Redis"]
-    ?? throw new InvalidOperationException("Could not get Redis connection string"),
+        ?? throw new InvalidOperationException("Could not get Redis connection string"),
     ClientName = "libseek",
     Name = "libseek",
     Database = 2

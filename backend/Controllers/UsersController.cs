@@ -57,7 +57,7 @@ namespace Library.Controllers
             }
 
             var user = await DB.Users.FirstOrDefaultAsync(user => user.Id == userId);
-            if (user == null)
+            if (user is null)
             {
                 return NotFound();
             }

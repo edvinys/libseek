@@ -101,16 +101,12 @@ namespace Library.Controllers
         [HttpPost("api/auth/register")]
         public async Task<IActionResult> Register(UserRecord userRecord)
         {
-            if (userRecord.Name == null || userRecord.Surname == null)
-            {
+            if (userRecord.Name is null || userRecord.Surname is null)
                 return BadRequest("Could not retrieve name or surname.");
-            }
 
             bool emailAlreadyExists = await DB.Users.FirstOrDefaultAsync(user => user.Email == userRecord.Email) != null;
             if (emailAlreadyExists)
-            {
                 return BadRequest("Email already exists.");
-            }
 
             User user = new User(userRecord);
             await DB.Users.AddAsync(user);
