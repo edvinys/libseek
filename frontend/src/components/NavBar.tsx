@@ -1,10 +1,10 @@
 import Container from 'react-bootstrap/Container';
 import Navbar from 'react-bootstrap/Navbar';
-import Auth from "../API/Auth.ts";
 import {useNavigate} from "react-router-dom";
 import {NavDropdown} from "react-bootstrap";
 import type {CSSProperties} from "react";
 import logo from "../../public/libseek-logo-horizontal-color.svg"
+import useAuth from "../auth/useAuth.ts";
 
 type NavBarLayoutProps = {
     style?: CSSProperties;
@@ -13,6 +13,13 @@ type NavBarLayoutProps = {
 function NavBar({style}: NavBarLayoutProps)
 {
     const navigate = useNavigate();
+    const {logout} = useAuth();
+
+    async function handleLogout(): Promise<void>
+    {
+        await logout();
+        navigate("", {replace: true})
+    }
 
     return (
         <Navbar expand="false" style={style} className="py-3">
@@ -28,7 +35,7 @@ function NavBar({style}: NavBarLayoutProps)
                 <NavDropdown title="Settings" id="basic-nav-dropdown" style={{paddingTop: 0, paddingBottom: 0}}>
                     <NavDropdown.Item onClick={() => navigate("/")}>Login</NavDropdown.Item>
                     <NavDropdown.Item onClick={() => navigate("/about")}>About</NavDropdown.Item>
-                    <NavDropdown.Item onClick={() => Auth.logout()} id={"logout-button"}>Logout</NavDropdown.Item>
+                    <NavDropdown.Item onClick={() => handleLogout()} id={"logout-button"}>Logout</NavDropdown.Item>
                 </NavDropdown>
             </Container>
         </Navbar>
