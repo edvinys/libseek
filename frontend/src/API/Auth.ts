@@ -1,5 +1,6 @@
 import Caller, {type Result} from "./Caller.ts";
-import {Roles} from "../enums/Roles.ts";
+import {Role} from "../enums/Role.ts";
+import type User from "../data/User.ts";
 
 export default class Auth
 {
@@ -10,7 +11,7 @@ export default class Auth
     {
     }
 
-    static async authenticate(): Promise<Result<Roles | null>>
+    static async authenticate(): Promise<Result<User | null>>
     {
         try
         {
@@ -22,30 +23,14 @@ export default class Auth
                 }
             );
 
-            const responseText: string = await response.text();
-            let fetchResult: Roles | null = null;
-            let errorMessage: string = "";
-
-            switch (responseText)
-            {
-                case Roles.Admin:
-                    fetchResult = Roles.Admin;
-                    break;
-                case Roles.User:
-                    fetchResult = Roles.User;
-                    break;
-                default:
-                    errorMessage = "Unrecognized role.";
-            }
-
-            if (errorMessage != "")
-                return {ok: false, error: errorMessage};
+            const user: User = await response.json();
 
             if (response.status == 200)
-                return {ok: true, fetchResult: fetchResult};
-
+                return {ok: true, fetchResult: user};
             else if (response.status == 401)
                 return {ok: false, error: "Unauthorized"};
+            else if (!response.ok)
+                return {ok: false, error: "Error trying to fetch user."};
         }
         catch (e)
         {
