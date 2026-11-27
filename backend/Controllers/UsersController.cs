@@ -44,30 +44,5 @@ namespace Library.Controllers
                 });
             }
         }
-
-
-        [HttpGet("api/user")]
-        public async Task<IActionResult> GetEmailNameSurname()
-        {
-            int.TryParse(Request.Cookies["id"], out int userId);
-
-            if (userId < 0)
-            {
-                return NotFound();
-            }
-
-            var user = await DB.Users.FirstOrDefaultAsync(user => user.Id == userId);
-            if (user is null)
-            {
-                return NotFound();
-            }
-
-            return Ok(new
-            {
-                user.Name,
-                user.Email,
-                user.Surname
-            });
-        }
     }
 }
