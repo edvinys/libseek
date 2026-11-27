@@ -47,7 +47,7 @@ namespace Library.Services
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
-        public string GetRole(string token)
+        public User GetUserFromToken(string token)
         {
             if (string.IsNullOrWhiteSpace(token))
                 throw new ArgumentException("GetRole(string token) in AuthService received a null or empty string");
@@ -57,7 +57,7 @@ namespace Library.Services
                 ?? throw new ArgumentException("GetRole(string token) in AuthService could not recognize the claim" +
                     "from the JWT token.");
 
-            return roleClaim.Value;
+            return new User(jwtToken.Claims);
         }
 
         public bool IsValidEmail(string email)

@@ -8,6 +8,7 @@ namespace Library.Services
         bool IsValidUser(UserRecord userLoginRecord, out User? user);
         bool IsValidEmail(string email);
         string GenerateToken(User user);
-        string GetRole(string token);
+        User GetUserFromToken(string token);
+
     }
 }
