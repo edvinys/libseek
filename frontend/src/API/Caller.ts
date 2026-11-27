@@ -15,36 +15,6 @@ export default class Caller
     }
 
     //==================USER=========================//
-    static async getEmailNameSurname(): Promise<Result<User | null>>
-    {
-        try
-        {
-            const response: Response = await fetch(
-                this.urlForApi + "api/user",
-                {
-                    method: "GET",
-                    credentials: "include",
-                }
-            )
-            if (response.status == 200)
-            {
-                return {ok: true, fetchResult: await response.json()};
-            }
-            if (response.status == 401)
-            {
-                return {ok: false, error: "User isn't logged in when fetching getEmailNameSurname"};
-            }
-            if (response.status == 404)
-            {
-                return {ok: false, error: "User wasn't found in database when fetching getEmailNameSurname"};
-            }
-        }
-        catch (e)
-        {
-            console.log("Error trying to get email name and surname");
-        }
-        return {ok: false, error: "It is likely that the server is offline."};
-    }
 
     static async registerUser(user: User, password: string): Promise<Result>
     {
