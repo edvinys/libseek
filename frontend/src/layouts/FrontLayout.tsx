@@ -1,15 +1,15 @@
 import NavBar from "../components/NavBar.tsx";
 import {Outlet, useNavigate} from "react-router-dom";
 import Footer from "../components/Footer.tsx";
-import {Roles} from "../enums/Roles.ts";
+import {Role} from "../enums/Role.ts";
 import useAuth from "../auth/useAuth.ts";
 
 export default function FrontLayout()
 {
     const navigate = useNavigate();
-    const {role} = useAuth();
+    const {user} = useAuth();
 
-    if (role == Roles.Admin)
+    if (user?.role == Role.Admin)
         navigate("/dashboard", {replace: true});
 
     return (

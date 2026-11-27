@@ -1,4 +1,4 @@
-import {Roles} from "../enums/Roles.ts";
+import {Role} from "../enums/Role.ts";
 import {type NavigateFunction, useNavigate} from "react-router-dom";
 import AdminLayout from "./AdminLayout.tsx";
 import FrontLayout from "./FrontLayout.tsx";
@@ -9,25 +9,25 @@ import {useEffect} from "react";
 export default function RoleLayout()
 {
     const navigate: NavigateFunction = useNavigate();
-    const {role, loading} = useAuth();
+    const {user, loading} = useAuth();
 
     useEffect(() =>
     {
-        if (!loading && role === null)
+        if (!loading && user?.role === null)
             navigate("/", {replace: true});
-    }, [loading, role, navigate])
+    }, [loading, user?.role, navigate])
 
     if (loading)
         return <LoadingSpinner/>
-    if (role === null)
+    if (user?.role === null)
         return null;
     else
     {
-        switch (role)
+        switch (user?.role)
         {
-            case Roles.Admin:
+            case Role.Admin:
                 return <AdminLayout/>;
-            case Roles.User:
+            case Role.User:
                 return <FrontLayout/>
             default:
                 return <FrontLayout/>

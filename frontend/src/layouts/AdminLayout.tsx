@@ -1,15 +1,15 @@
 import {LoadingSpinner} from "../components/LoadingSpinner.tsx";
 import {type NavigateFunction, Outlet, useNavigate} from "react-router-dom";
 import {SideBar} from "../components/admin/SideBar.tsx";
-import {Roles} from "../enums/Roles.ts";
+import {Role} from "../enums/Role.ts";
 import useAuth from "../auth/useAuth.ts";
 
 export default function AdminLayout()
 {
     let navigate: NavigateFunction = useNavigate();
-    const {role, loading} = useAuth();
+    const {user, loading} = useAuth();
 
-    if (role != Roles.Admin)
+    if (user?.role != Role.Admin)
         navigate("/", {replace: true})
 
     if (loading)
