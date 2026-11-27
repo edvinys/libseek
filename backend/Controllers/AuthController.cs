@@ -133,8 +133,8 @@ namespace Library.Controllers
             if (token is null)
                 return BadRequest("Could not get the session id (JWT token)");
 
-            string role = Auth.GetRole(token);
-            return Ok(role);
+            User user = Auth.GetUserFromToken(token);
+            return Ok(user);
         }
     }
 }
