@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React from 'react'
 import {
     CAvatar,
     CDropdown,
@@ -30,8 +30,6 @@ import {
     cilUser,
 } from '@coreui/icons'
 
-import Caller, {type Result} from "../../API/Caller.ts";
-import User from "../../data/User.ts";
 import {useNavigate} from "react-router-dom";
 import libseekLogo from "../../../public/libseek-logo-horizontal-color.svg"
 import githubLogo from "../../assets/GitHub_logo.png"
@@ -39,23 +37,8 @@ import useAuth from "../../auth/useAuth.ts";
 
 export const SideBar = () =>
 {
-    const [user, setUser] = useState<User | null>(null);
+    const {user, logout} = useAuth();
     const navigate = useNavigate();
-    const {logout} = useAuth();
-
-    useEffect((): void =>
-    {
-        async function loadUser()
-        {
-            const result: Result<User | null> = await Caller.getEmailNameSurname();
-            if (result.ok)
-                setUser(result.fetchResult);
-            else
-                console.log("Error trying to get user credentials:" + result);
-        }
-
-        void loadUser()
-    }, []);
 
     async function handleLogout(): Promise<void>
     {
