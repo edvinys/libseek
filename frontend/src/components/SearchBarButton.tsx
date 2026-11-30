@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {type CSSProperties, useState} from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@coreui/coreui/dist/css/coreui.min.css";
 import {Button} from "react-bootstrap";
@@ -6,9 +6,11 @@ import {Button} from "react-bootstrap";
 type SearchBarProps = {
     onSearch: (value: string) => void;
     onBadInputs: () => void;
+    placeholder?: string;
+    style?: CSSProperties
 }
 
-export default function SearchBarButton({onSearch, onBadInputs}: SearchBarProps)
+export default function SearchBarButton({onSearch, onBadInputs, placeholder = "Search...", style}: SearchBarProps)
 {
     const [text, setText] = useState("");
     const [badInputMessage, setBadInputMessage] = useState("");
@@ -21,13 +23,13 @@ export default function SearchBarButton({onSearch, onBadInputs}: SearchBarProps)
     }
 
     return (
-        <div className="container">
+        <div className="container" style={style}>
             <div className="row justify-content-center">
                 <div className="col-md-6">
                     <div className="search-container">
                         <input type="text"
                                className="form-control search-input"
-                               placeholder="Search..."
+                               placeholder={placeholder}
                                onChange={e => setText(e.target.value)}
                                onKeyDown={e =>
                                {
