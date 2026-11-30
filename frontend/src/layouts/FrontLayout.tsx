@@ -9,19 +9,12 @@ export default function FrontLayout()
     const navigate = useNavigate();
     const {user} = useAuth();
 
-    if (user?.role == Role.Admin)
+    if (user?.role == Role.Admin || user?.role == Role.User)
         navigate("/dashboard", {replace: true});
 
     return (
         <>
-            <NavBar
-                style={{
-                    background: "rgba(248, 246, 240, 0.6)",
-                    backdropFilter: "blur(12px)",
-                    WebkitBackdropFilter: "blur(12px)",
-                    borderBottom: "1px solid rgba(230, 233, 242, 1)",
-                }}
-            />
+            <NavBar/>
             <main>
                 <Outlet/>
             </main>
