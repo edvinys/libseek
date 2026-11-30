@@ -5,6 +5,7 @@ import FrontLayout from "./FrontLayout.tsx";
 import {LoadingSpinner} from "../components/LoadingSpinner.tsx";
 import useAuth from "../auth/useAuth.ts";
 import {useEffect} from "react";
+import UserLayout from "./UserLayout.tsx";
 
 export default function RoleLayout()
 {
@@ -28,7 +29,7 @@ export default function RoleLayout()
             case Role.Admin:
                 return <AdminLayout/>;
             case Role.User:
-                return <FrontLayout/>
+                return <UserLayout/>
             default:
                 return <FrontLayout/>
         }
