@@ -6,11 +6,7 @@ import type {CSSProperties} from "react";
 import logo from "../../public/libseek-logo-horizontal-color.svg"
 import useAuth from "../auth/useAuth.ts";
 
-type NavBarLayoutProps = {
-    style?: CSSProperties;
-}
-
-function NavBar({style}: NavBarLayoutProps)
+function NavBar()
 {
     const navigate = useNavigate();
     const {logout} = useAuth();
@@ -22,12 +18,14 @@ function NavBar({style}: NavBarLayoutProps)
     }
 
     return (
-        <Navbar expand="false" style={style} className="py-3">
+        <Navbar expand="false" style={{
+                                    background: "rgba(248, 246, 240, 0.6)",
+                                    backdropFilter: "blur(12px)",
+                                    WebkitBackdropFilter: "blur(12px)",
+                                    borderBottom: "1px solid rgba(230, 233, 242, 1)",}}
+                className="py-3">
             <Container>
-                <Navbar.Brand onClick={() =>
-                {
-                    navigate("")
-                }}
+                <Navbar.Brand onClick={() => {navigate("")}}
                               className="d-flex align-items-center p-0 m-0"
                               style={{cursor: "pointer"}}>
                     <img alt="libseek" src={logo} style={{width: "120px", height: "auto"}}/>
