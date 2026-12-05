@@ -24,12 +24,18 @@ public partial class User
     {
         if (claims is null)
             throw new ArgumentNullException(nameof(claims));
+
+        string tokenId = claims.FirstOrDefault(claim => claim.Type == "Id")?.Value
+            ?? throw new ArgumentException("Could not find id from claims in User constructor.");
+        bool validId = int.TryParse(tokenId, out int parseResult);
+        if (!validId)
+            throw new ArgumentException("Could not parse id from claims in User constructor.");
+
+        Id = parseResult;
         Name = claims.FirstOrDefault(claim => claim.Type is ClaimTypes.Name)?.Value
             ?? throw new ArgumentException("Could not find name from claims in User constructor.");
         Surname = claims.FirstOrDefault(claim => claim.Type is ClaimTypes.Surname)?.Value
             ?? throw new ArgumentException("Could not find surname from claims in User constructor.");
-        Email = claims.FirstOrDefault(claim => claim.Type is ClaimTypes.Email)?.Value
-            ?? throw new ArgumentException("Could not find emaul from claims in User constructor.");
         Role = claims.FirstOrDefault(claim => claim.Type is ClaimTypes.Role)?.Value
             ?? throw new ArgumentException("Could not find role from claims in User constructor.");
     }
