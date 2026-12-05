@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 namespace Library.Controllers
 {
     [ApiController]
-    [Authorize("AdminOnly")]
     public class UsersController : ControllerBase
     {
         private readonly LibraryContext DB;
