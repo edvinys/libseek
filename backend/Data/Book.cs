@@ -18,7 +18,6 @@ public partial class Book : IEquatable<Book>
 
     public Book(BookRecord bookRecord)
     {
-        Id = bookRecord.ID;
         Title = bookRecord.Title;
         Genre = bookRecord.Genre;
     }
