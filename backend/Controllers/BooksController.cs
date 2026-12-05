@@ -100,7 +100,7 @@ namespace Library.Controllers
             {
                 booksQuery = booksQuery.Where(book => book.Title.ToLower().Contains(filters.Title.ToLower()));
 
-                if (!booksQuery.Any())
+                if (! await booksQuery.AnyAsync())
                 {
                     return NotFound();
                 }
