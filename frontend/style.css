@@ -144,7 +144,7 @@ body::after {
 
 @font-face {
     font-family: "Poppins-Bold";
-    src: url("src/assets/fonts/Poppins-bold.ttf") format("truetype");
+    src: url("src/assets/fonts/Poppins-Bold.ttf") format("truetype");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -154,12 +154,21 @@ body::after {
     font-family: "Poppins-Bold", sans-serif;
 }
 
+@font-face
+{
+    font-family: "Poppins-Regular";
+    src: url("src/assets/fonts/Poppins-Regular.ttf") format("truetype");
+    font-style: normal;
+
+}
+.font-family-poppins-regular {
+    font-family: "Poppins-Regular", sans-serif;
+}
+
+
 /* ==========Forms========== */
 
 .main-form {
-    margin-top: 150px;
-    margin-left: auto;
-    margin-right: auto;
     padding: 20px;
     width: 100%;
     max-width: 500px;
