@@ -24,7 +24,7 @@ namespace Library.Services
 
             var claim = new List<Claim>
             {
-                new Claim(ClaimTypes.Email, $"{user.Email}"),
+                new Claim("Id", $"{user.Id}"),
                 new Claim(ClaimTypes.Name, $"{user.Name}"),
                 new Claim(ClaimTypes.Surname, $"{user.Surname}"),
                 new Claim(ClaimTypes.Role, $"{user.Role}")
