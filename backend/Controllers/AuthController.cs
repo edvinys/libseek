@@ -17,16 +17,15 @@ namespace Library.Controllers
     {
         private readonly LibraryContext DB;
         private readonly IConfiguration Configuration;
-        private readonly IRedisDatabase RedisDB;
+        // private readonly IRedisDatabase RedisDB;
         private readonly IAuthService Auth;
         private readonly IEmailService Email;
 
-        public AuthController(LibraryContext db, IConfiguration configuration,
-            IRedisDatabase redis, IAuthService auth, IEmailService email)
+        public AuthController(LibraryContext db, IConfiguration configuration, IAuthService auth, IEmailService email)
         {
             DB = db;
             Configuration = configuration;
-            RedisDB = redis;
+            //RedisDB = redis;
             Auth = auth;
             Email = email;
         }
@@ -43,7 +42,7 @@ namespace Library.Controllers
             var hash = SHA256.HashData(Encoding.UTF8.GetBytes(random));
             var token = Convert.ToBase64String(hash);
             TimeSpan expiresIn = new TimeSpan(0, 5, 0); // 5 min
-            await RedisDB.AddAsync("email" + " passwordReset", token, expiresIn);
+            // not used currently : await RedisDB.AddAsync("email" + " passwordReset", token, expiresIn);
 
             await Email.SendPasswordResetEmailAsync(email, token);
 
@@ -69,9 +68,6 @@ namespace Library.Controllers
 
                 // cookie data
                 Response.Cookies.Append("sid", token, cookieOptions);
-                Response.Cookies.Append("id", user.Id.ToString(), cookieOptions);
-                Response.Cookies.Append("name", user.Name, cookieOptions);
-                Response.Cookies.Append("surname", user.Surname, cookieOptions);
 
 
                 return Ok();
@@ -91,9 +87,6 @@ namespace Library.Controllers
                 IsEssential = true,
             };
             Response.Cookies.Delete("sid", cookieOptions);
-            Response.Cookies.Delete("id", cookieOptions);
-            Response.Cookies.Delete("name", cookieOptions);
-            Response.Cookies.Delete("surname", cookieOptions);
 
             return NoContent();
         }
