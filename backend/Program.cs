@@ -117,11 +117,9 @@ builder.Services
         }
     };
 });
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("AdminOnly", policy => policy.RequireRole("admin"));
-
-});
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("AdminOnly", policy => policy.RequireRole("admin"))
+    .AddPolicy("UserOnly", policy => policy.RequireRole("user"));
 
 //---- Add rate limiting
 
