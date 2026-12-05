@@ -1,4 +1,6 @@
-﻿namespace Library.Data;
+﻿using libseek.Constants;
+
+namespace Library.Data;
 
 public partial class Reservation
 {
@@ -19,4 +21,17 @@ public partial class Reservation
     public virtual BookCopy Copy { get; set; } = null!;
 
     public virtual User User { get; set; } = null!;
+
+    public Reservation() { }
+    public Reservation(int userId, int copyId, DateOnly startDate, DateOnly endDate)
+    {
+        if (startDate > endDate)
+            throw new ArgumentException("Reservation began later than the end date.");
+
+        UserId = userId;
+        CopyId = copyId;
+        StartDate = startDate;
+        EndDate = endDate;
+        Status = ReservationStatuses.ACTIVE;
+    }
 }
