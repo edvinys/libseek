@@ -22,7 +22,7 @@ export default function Front()
             {/*        marginTop: "100px",*/}
             {/*        fontSize: "100px"*/}
             {/*    }}>Reserve your <span className="bright-orange-color">book.</span></h1>*/}
-            <div className={"shadow main-form"} style={{marginTop: "50px"}}>
+            <div className={"shadow main-form"} style={{marginTop: "50px", marginLeft:"auto", marginRight:"auto"}}>
                 <Login/>
             </div>
         </>)
