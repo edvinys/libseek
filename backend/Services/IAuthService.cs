@@ -9,6 +9,5 @@ namespace Library.Services
         bool IsValidEmail(string email);
         string GenerateToken(User user);
         User GetUserFromToken(string token);
-
     }
 }
