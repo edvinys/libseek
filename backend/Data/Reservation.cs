@@ -32,6 +32,6 @@ public partial class Reservation
         CopyId = copyId;
         StartDate = startDate;
         EndDate = endDate;
-        Status = ReservationStatuses.ACTIVE;
+        Status = ReservationStatus.ACTIVE;
     }
 }
