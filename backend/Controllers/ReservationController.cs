@@ -15,11 +15,11 @@ namespace libseek.Controllers
     [Authorize("UserOnly")]
     public class ReservationController : ControllerBase
     {
-        private readonly IAuthService AuthService;
+        private readonly IAuthService Auth;
         private readonly LibraryContext DB;
         public ReservationController(IAuthService authService, LibraryContext db)
         {
-            AuthService = authService;
+            Auth = authService;
             DB = db;
         }
 
@@ -28,8 +28,9 @@ namespace libseek.Controllers
         {
             string token = Request.Cookies["sid"]
                 ?? throw new Exception("User was not logged in and was able to call AddReservationInToDB(string bookName)");
-            User user = AuthService
+            User user = Auth
                 .GetUserFromToken(token);
+            DB.Users.Attach(user);
 
             Book? book = await DB.Books
                 .FirstOrDefaultAsync(book => book.Id == reservationRecord.bookId);
@@ -37,19 +38,43 @@ namespace libseek.Controllers
                 return BadRequest("Could not find a book with such id");
 
             BookCopy? bookCopy = await DB.BookCopies
-                .FirstOrDefaultAsync(bookCopy =>bookCopy.BookId == book.Id &&
-                    !(bookCopy.Reservations
-                        .Any(reservation => reservation.Status == ReservationStatuses.ACTIVE)));
+                .Where(bookCopy => bookCopy.BookId == book.Id)
+                .Where(bookCopy => !bookCopy.Reservations.Any(res => res.Status == ReservationStatus.ACTIVE))
+                .FirstOrDefaultAsync();
             if (bookCopy is null)
                 return BadRequest("Could not find any available book copies with such id");
 
             Reservation reservation = new Reservation(user.Id, bookCopy.Id, reservationRecord.startDate,
                 reservationRecord.endDate);
 
+            user.Reservations.Add(reservation);
             DB.Reservations.Add(reservation);
             await DB.SaveChangesAsync(); // user gets updated aswell.
 
             return Ok();
         }
+
+        [HttpGet("api/reservations")]
+        public IActionResult GetReservations()
+        {
+            string? token = Request.Cookies["sid"];
+            if (token is null)
+                return BadRequest("Could not fetch user.");
+            User? user = Auth.GetUserFromToken(token);
+
+            IEnumerable<Reservation> reservations = DB.Reservations.Where(res => res.User.Id == user.Id);
+
+            if (user is null)
+                return BadRequest("Could not find user in database.");
+
+            return Ok(reservations.Select(res => new
+            {
+                res.StartDate,
+                res.EndDate,
+                res.ReturnedAt,
+                res.Status
+            }));
+        }
+
     }
 }
