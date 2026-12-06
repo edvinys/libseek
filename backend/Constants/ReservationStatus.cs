@@ -1,6 +1,6 @@
 ﻿namespace libseek.Constants
 {
-    public static class ReservationStatuses
+    public static class ReservationStatus
     {       
         public static readonly string ACTIVE = "active";
         public static readonly string RETURNED = "returned";
