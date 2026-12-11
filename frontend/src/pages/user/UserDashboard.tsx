@@ -3,10 +3,39 @@ import useAuth from "../../auth/useAuth.ts";
 import Text from '@carefully-coded/react-text-gradient';
 import SearchBarButton from "../../components/SearchBarButton.tsx";
 import BookSVG from "../../components/BookSVG.tsx";
+import {JSX, useEffect, useState} from "react";
+import Caller, {type Result} from "../../API/Caller.ts";
+import {useNavigate} from "react-router-dom";
+import type Reservation from "../../data/Reservation.ts";
+import useNotification from "../../hooks/useNotification.ts";
 
 export default function UserDashboard()
 {
     const {user} = useAuth();
+    const navigate = useNavigate();
+    let {showNotification} = useNotification()
+    const [reservations, setReservations] = useState<Reservation[]>([]);
+
+    // on load
+    useEffect(() =>
+    {
+        if (user == null || user == undefined)
+            navigate("");
+
+        async function getReservations() : Promise<void>
+        {
+            const result: Result<Reservation[]> = await Caller.getReservations(user);
+            if (result.ok)
+                setReservations(result.fetchResult);
+            else
+            {
+                showNotification(result.error, 1500);
+            }
+        }
+        void getReservations();
+    }, []);
+
+    console.log(reservations);
 
     function handleSearch(text: string)
     {
@@ -25,11 +54,18 @@ export default function UserDashboard()
                              placeholder={"Search for a book"}
                              style={{width: "40%", marginTop: "7rem"}}/>
         </div>
-
-        <div className="main-form" style={{textAlign: "center"}}>
-            <BookSVG bookText={"test"}/>
-            Some quick example text to build on the card title and make up the
-            bulk of the card's content.
+        <div style={{
+            display: "flex", gap: "40px"
+        }}>
+        {
+            reservations.slice(0, 3).map((reservation): JSX.Element =>
+            {
+                return (<div className="main-form" style={{textAlign: "center", marginLeft:"5rem", position: "relative"}}>
+                    <BookSVG bookText={reservation.book.title}/>
+                    <h4>Return until: {reservation.endDate}</h4>
+                </div>)
+            })
+        }
         </div>
     </>
 }
