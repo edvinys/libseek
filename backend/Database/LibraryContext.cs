@@ -67,6 +67,10 @@ public partial class LibraryContext : DbContext
             entity.Property(e => e.Title)
                 .HasMaxLength(100)
                 .HasColumnName("title");
+
+            entity.HasOne(book => book.Author)
+                    .WithMany(author => author.Books)
+                    .HasForeignKey(book => book.AuthorId);
         });
 
         modelBuilder.Entity<BookCopy>(entity =>
