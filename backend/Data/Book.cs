@@ -14,6 +14,8 @@ public partial class Book : IEquatable<Book>
 
     public virtual ICollection<BookCopy> BookCopies { get; set; } = new List<BookCopy>();
 
+    public virtual Author Author { get; set; } = null!;
+
     public Book() { }
 
     public Book(BookRecord bookRecord)
