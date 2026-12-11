@@ -2,6 +2,7 @@ import type Book from "../data/Book.ts";
 import User from "../data/User.ts";
 import Author from "../data/Author.ts";
 import mappers from "../API/mappers.ts";
+import type Reservation from "../data/Reservation.ts";
 
 export type Result<T = void> =
     { ok: true, fetchResult: T } | { ok: false, error: string };
@@ -42,8 +43,6 @@ export default class Caller
                 return {ok: true, fetchResult: undefined}
             else
                 return {ok: false, error: await response.text()}
-
-
         }
         catch (e)
         {
@@ -51,6 +50,33 @@ export default class Caller
         }
         return {ok: false, error: "It is likely that the server is offline."};
     }
+
+    //=====RESERVATIONS=====//
+
+    static async getReservations(user: User) : Promise<Result<Reservation[]>>
+    {
+        try
+        {
+            const response : Response = await fetch(
+                this.urlForApi + "api/reservations",
+                {
+                    method: "GET",
+                    credentials: "include",
+                }
+            )
+            if (response.ok)
+                return {ok: true, fetchResult: await response.json()}
+            else
+                return {ok: false, error: await response.text()}
+        }
+        catch (e)
+        {
+            console.log("Error trying to retrieve reservations: " + e);
+        }
+
+        return {ok: false, error: "It is likely that the server is offline."};
+    }
+
 
     //==================BOOKS=========================//
     static async getCountOfBooks(): Promise<Result<number>>
