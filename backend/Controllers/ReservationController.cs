@@ -33,7 +33,7 @@ namespace libseek.Controllers
             DB.Users.Attach(user);
 
             Book? book = await DB.Books
-                .FirstOrDefaultAsync(book => book.Id == reservationRecord.bookId);
+                .FirstOrDefaultAsync(book => book.Id == reservationRecord.BookId);
             if (book is null)
                 return BadRequest("Could not find a book with such id");
 
@@ -44,8 +44,8 @@ namespace libseek.Controllers
             if (bookCopy is null)
                 return BadRequest("Could not find any available book copies with such id");
 
-            Reservation reservation = new Reservation(user.Id, bookCopy.Id, reservationRecord.startDate,
-                reservationRecord.endDate);
+            Reservation reservation = new Reservation(user.Id, bookCopy.Id, reservationRecord.StartDate,
+                reservationRecord.EndDate);
 
             user.Reservations.Add(reservation);
             DB.Reservations.Add(reservation);
@@ -61,19 +61,30 @@ namespace libseek.Controllers
             if (token is null)
                 return BadRequest("Could not fetch user.");
             User? user = Auth.GetUserFromToken(token);
-
-            IEnumerable<Reservation> reservations = DB.Reservations.Where(res => res.User.Id == user.Id);
-
             if (user is null)
                 return BadRequest("Could not find user in database.");
 
-            return Ok(reservations.Select(res => new
-            {
-                res.StartDate,
-                res.EndDate,
-                res.ReturnedAt,
-                res.Status
-            }));
+            var reservations = DB.Reservations
+                .Where(res => res.User.Id == user.Id)
+                .Select(res => new
+                {
+                    Book = new
+                    {
+                        res.Copy.Book.Title,
+                        res.Copy.Book.Genre,
+                        res.Copy.Book.Author.Name,
+                        res.Copy.Book.Author.Surname,
+                        res.Copy.Book.Author.Birthdate,
+                    },
+                    res.StartDate,
+                    res.EndDate,
+                    res.Status,
+                });
+
+            if (!reservations.Any())
+                return NoContent();
+
+            return Ok(reservations);
         }
 
     }
