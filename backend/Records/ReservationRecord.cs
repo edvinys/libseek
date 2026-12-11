@@ -4,8 +4,8 @@ namespace libseek.Records
 {
     public record ReservationRecord
      (
-        int bookId,
-        DateOnly startDate,
-        DateOnly endDate
+        int BookId,
+        DateOnly StartDate,
+        DateOnly EndDate
      );
 }
