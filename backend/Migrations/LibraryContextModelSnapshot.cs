@@ -22,7 +22,7 @@ namespace Library.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Library.Database.Author", b =>
+            modelBuilder.Entity("Library.Data.Author", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -53,7 +53,7 @@ namespace Library.Migrations
                     b.ToTable("authors", (string)null);
                 });
 
-            modelBuilder.Entity("Library.Database.Book", b =>
+            modelBuilder.Entity("Library.Data.Book", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -86,7 +86,7 @@ namespace Library.Migrations
                     b.ToTable("books", (string)null);
                 });
 
-            modelBuilder.Entity("Library.Database.BookCopy", b =>
+            modelBuilder.Entity("Library.Data.BookCopy", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -107,7 +107,7 @@ namespace Library.Migrations
                     b.ToTable("book_copies", (string)null);
                 });
 
-            modelBuilder.Entity("Library.Database.Reservation", b =>
+            modelBuilder.Entity("Library.Data.Reservation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -154,7 +154,7 @@ namespace Library.Migrations
                     b.ToTable("reservations", (string)null);
                 });
 
-            modelBuilder.Entity("Library.Database.User", b =>
+            modelBuilder.Entity("Library.Data.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -204,18 +204,20 @@ namespace Library.Migrations
                     b.ToTable("users", (string)null);
                 });
 
-            modelBuilder.Entity("Library.Database.Book", b =>
+            modelBuilder.Entity("Library.Data.Book", b =>
                 {
-                    b.HasOne("Library.Database.Author", null)
+                    b.HasOne("Library.Data.Author", "Author")
                         .WithMany("Books")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Author");
                 });
 
-            modelBuilder.Entity("Library.Database.BookCopy", b =>
+            modelBuilder.Entity("Library.Data.BookCopy", b =>
                 {
-                    b.HasOne("Library.Database.Book", "Book")
+                    b.HasOne("Library.Data.Book", "Book")
                         .WithMany("BookCopies")
                         .HasForeignKey("BookId")
                         .IsRequired()
@@ -224,15 +226,15 @@ namespace Library.Migrations
                     b.Navigation("Book");
                 });
 
-            modelBuilder.Entity("Library.Database.Reservation", b =>
+            modelBuilder.Entity("Library.Data.Reservation", b =>
                 {
-                    b.HasOne("Library.Database.BookCopy", "Copy")
+                    b.HasOne("Library.Data.BookCopy", "Copy")
                         .WithMany("Reservations")
                         .HasForeignKey("CopyId")
                         .IsRequired()
                         .HasConstraintName("reservations_copy_id_foreign");
 
-                    b.HasOne("Library.Database.User", "User")
+                    b.HasOne("Library.Data.User", "User")
                         .WithMany("Reservations")
                         .HasForeignKey("UserId")
                         .IsRequired()
@@ -243,22 +245,22 @@ namespace Library.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Library.Database.Author", b =>
+            modelBuilder.Entity("Library.Data.Author", b =>
                 {
                     b.Navigation("Books");
                 });
 
-            modelBuilder.Entity("Library.Database.Book", b =>
+            modelBuilder.Entity("Library.Data.Book", b =>
                 {
                     b.Navigation("BookCopies");
                 });
 
-            modelBuilder.Entity("Library.Database.BookCopy", b =>
+            modelBuilder.Entity("Library.Data.BookCopy", b =>
                 {
                     b.Navigation("Reservations");
                 });
 
-            modelBuilder.Entity("Library.Database.User", b =>
+            modelBuilder.Entity("Library.Data.User", b =>
                 {
                     b.Navigation("Reservations");
                 });
