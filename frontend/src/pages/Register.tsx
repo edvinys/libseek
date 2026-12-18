@@ -1,12 +1,10 @@
 import RegisterForm from "../forms/RegisterForm.tsx";
-import registerImage from "../assets/library.svg";
+import registerImage from "../assets/icons/library.svg";
 
 export default function Register()
 {
     return <div style={{
-        display: "flex",
-        gap: "40px",
-        flexWrap: "wrap",
+        display: "flex", gap: "40px", flexWrap: "wrap",
     }}>
         <img src={registerImage} alt="books"
              height="500px"
