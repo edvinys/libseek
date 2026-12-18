@@ -1,71 +1,75 @@
-import {Button, Card} from "react-bootstrap";
 import useAuth from "../../auth/useAuth.ts";
 import Text from '@carefully-coded/react-text-gradient';
 import SearchBarButton from "../../components/SearchBarButton.tsx";
 import BookSVG from "../../components/BookSVG.tsx";
-import {JSX, useEffect, useState} from "react";
-import Caller, {type Result} from "../../API/Caller.ts";
-import {useNavigate} from "react-router-dom";
-import type Reservation from "../../data/Reservation.ts";
-import useNotification from "../../hooks/useNotification.ts";
+import {type JSX, useEffect, useState} from "react";
+import clock from "..//..//assets/icons/clock.svg"
+import useGetReservations from "../../hooks/useGetReservations.ts";
 
 export default function UserDashboard()
 {
     const {user} = useAuth();
-    const navigate = useNavigate();
-    let {showNotification} = useNotification()
-    const [reservations, setReservations] = useState<Reservation[]>([]);
-
-    // on load
-    useEffect(() =>
-    {
-        if (user == null || user == undefined)
-            navigate("");
-
-        async function getReservations() : Promise<void>
-        {
-            const result: Result<Reservation[]> = await Caller.getReservations(user);
-            if (result.ok)
-                setReservations(result.fetchResult);
-            else
-            {
-                showNotification(result.error, 1500);
-            }
-        }
-        void getReservations();
-    }, []);
-
-    console.log(reservations);
+    const {reservations, loading} = useGetReservations(); // gets reservations
 
     function handleSearch(text: string)
     {
 
     }
-    return <>
+    function formatDate(date: Date): string
+    {
+        let month = date.toLocaleString('default', { month: 'long' });
+        let day = date.getDay();
+        let year = date.getFullYear();
+
+        return `${month} ${day}, ${year}`;
+    }
+    function handleBookRow() : JSX.Element[]
+    {
+        if (loading)
+        {
+            return Array.from({ length: 3 }, (_, index) => (
+                <div key={`skeleton-${index}`} className="book-card">
+                    <div className="skeleton skeleton-book" />
+                </div>
+            ));
+        }
+        return reservations.slice(0, 3).map((reservation): JSX.Element =>
+        {
+            return (<div key={reservation.book.title + reservation.book.authorName} className="book-card"
+                         style={{textAlign: "center", alignItems: "center", position: "relative"}}>
+                <BookSVG bookText={reservation.book.title + " " + reservation.book.authorName}/>
+                <img src={clock} alt="Deadline" width={20} height={20}/>
+                <h4>Return until: {formatDate(reservation.endDate)}</h4>
+            </div>);
+        });
+    }
+
+    return <div style={{marginLeft: "15rem"}}>
+        {/* Welcome, ... */}
         <div style={{display: "flex", alignItems: "center", flexWrap: "wrap"}}>
-            <h1 style={{marginLeft: "20rem", marginTop:"3rem", fontSize: "3rem", fontFamily: "Poppins-Bold"}}>
+            <p style={{marginTop:"3rem", fontSize: "3rem", fontFamily: "Poppins-Bold"}}>
                 Welcome, {" "}
                 <Text gradient={{ from: '#0F4C45', to: '#2A8C7E' }}
                       animateTo={{ from: '#2A8C7E', to: '#D6501E' }}
                       animate animateDuration={4000}> {user ? user.name : ""}</Text>
-            </h1>
+            </p>
             <SearchBarButton onSearch={(text) => handleSearch(text)}
                              onBadInputs={() => {}}
                              placeholder={"Search for a book"}
                              style={{width: "40%", marginTop: "7rem"}}/>
         </div>
-        <div style={{
-            display: "flex", gap: "40px"
-        }}>
-        {
-            reservations.slice(0, 3).map((reservation): JSX.Element =>
-            {
-                return (<div className="main-form" style={{textAlign: "center", marginLeft:"5rem", position: "relative"}}>
-                    <BookSVG bookText={reservation.book.title}/>
-                    <h4>Return until: {reservation.endDate}</h4>
-                </div>)
-            })
-        }
+
+        {/* Reservation row */}
+        <div style={{display: "flex", gap: "40px"}}>
+            {handleBookRow()}
         </div>
-    </>
+
+        {/* Available books */}
+        <h3 style={{marginTop:"3rem", fontSize: "2rem", fontFamily: "Poppins-Bold"}}>
+            Available books
+        </h3>
+        <div className="available-books-shelf">
+        </div>
+
+    </div>
 }
