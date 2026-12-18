@@ -1,5 +1,6 @@
 ﻿using Library.Data;
 using Library.Database;
+using libseek.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,6 @@ using Microsoft.EntityFrameworkCore;
 namespace libseek.Controllers
 {
     [ApiController]
-    [Authorize("AdminOnly")]
     public class BookCopyController : ControllerBase
     {
         private readonly LibraryContext DB;
@@ -19,6 +19,7 @@ namespace libseek.Controllers
         }
 
         [HttpPost("api/bookcopies")]
+        [Authorize("AdminOnly")]
         public async Task<IActionResult> AddBookCopy(int bookId)
         {
             var book = await DB.Books
@@ -31,6 +32,25 @@ namespace libseek.Controllers
             await DB.SaveChangesAsync();
 
             return Ok();
+        }
+
+        [HttpGet("api/bookcopies")]
+        [Authorize("UserOnly")]
+        public IActionResult GetAvailableCopies()
+        {
+            var available = DB.BookCopies
+                .Where(copy => !copy.Reservations
+                    .Any((res) => res.Status == ReservationStatus.ACTIVE))
+                        .Select((avail) => new
+                        {
+                            avail.Book.Title,
+                            avail.Book.Genre,
+                            authorName = avail.Book.Author.Name,
+                            authorSurname = avail.Book.Author.Surname,
+                            authorBirthDate = avail.Book.Author.Birthdate,
+                        });
+
+            return Ok(available);
         }
     }
 }
