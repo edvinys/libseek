@@ -177,7 +177,72 @@ body::after {
     border-width: 1px;
     border-radius: 9px;
 }
+/* ==========Cards========== */
 
+.book-card {
+    width: 413px;
+    padding: 24px;
+    background-color: #f4f8f6;
+    border: 1px solid #5e683c;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+    text-align: left;
+}
+
+.book-card-description {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0 0 16px 0;
+    text-align: left;
+    line-height: 1.5;
+}
+.available-books-shelf
+{
+    margin-right: 300px;
+    border-radius: 5px;
+    border-color: rosybrown;
+    border-width: 1px;
+    border-style: solid;
+}
+
+/* ==========Skeleton========== */
+
+.skeleton
+{
+    background: #eee;
+    background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+    background-size: 200% 100%;
+    animation: shine 1.5s linear infinite;
+}
+
+@keyframes shine {
+    to
+    {
+        background-position-x: -200%;
+    }
+}
+
+.skeleton-book {
+    height: 200px;
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* ==========Reservation row========== */
+
+.reservation-row
+{
+
+}
 /* ==========Other========== */
 
 /* ==Prevent the login from jumping== */
