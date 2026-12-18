@@ -72,9 +72,9 @@ namespace libseek.Controllers
                     {
                         res.Copy.Book.Title,
                         res.Copy.Book.Genre,
-                        res.Copy.Book.Author.Name,
-                        res.Copy.Book.Author.Surname,
-                        res.Copy.Book.Author.Birthdate,
+                        authorName = res.Copy.Book.Author.Name,
+                        authorSurname = res.Copy.Book.Author.Surname,
+                        authorBirthDate = res.Copy.Book.Author.Birthdate,
                     },
                     res.StartDate,
                     res.EndDate,
